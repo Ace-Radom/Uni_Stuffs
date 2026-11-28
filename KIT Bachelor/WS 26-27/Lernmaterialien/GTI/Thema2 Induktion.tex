@@ -1,0 +1,139 @@
+\documentclass[12pt,a4paper,oneside]{article}
+\usepackage[ngerman]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[babel,style=german]{csquotes}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{changepage}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{empheq}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{hyperref}
+% \usepackage[draft]{hyperref}
+\usepackage{icomma}
+\usepackage{soul}
+\setul{1.2pt}{0.5pt}
+\usepackage{tikz}
+\usetikzlibrary{shapes.multipart}
+\usepackage{tkz-euclide}
+\usepackage{titlesec}
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+\usepackage{xurl}
+\usepackage{geometry}
+\geometry{
+    left=2.28cm,
+    right=2.28cm,
+    top=3cm,
+    bottom=3cm
+}
+
+\setlength{\parindent}{0pt}
+
+\newcommand{\afz}[1]{\enquote{#1}}
+\newcommand{\emptyline}{\hspace*{\fill}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\If}[1]{\text{falls}\; #1}
+
+\begin{document}
+
+    \section{Vollständige Induktion}
+
+        \subsection{Grundprinzip}
+
+            Eine Aussage der Form \afz{Für alle Objekte $O$ mit Eigenschaft $A$ gilt Eigenschaft $B$} kann möglicherweise mit Induktion bewiesen werden,
+            wenn die Objekte z.B. induktiv definiert werden können.
+            Die Aussage wird normalerweise nicht so explizit gegeben, deswegen muss man sie oft umformulieren.
+
+            \emptyline
+
+            Solche Aussagen können wir in zwei Schritten beweisen:
+
+            \begin{enumerate}
+                \item beweise sie zuerst für \afz{kleine} Objekte
+                \item führe \afz{große} Objekte auf \afz{kleinere} Objekte zurück
+            \end{enumerate}
+
+            Zum Beispiel haben wir die Aussage \afz{Für jedes Alphabet $\Sigma$, jedes $w \in \Sigma^*$ und jedes $n \in \N_0$ gilt $|w^n| = n \cdot |w|$}.
+            Dann ist hier Eigenschaft $A$ \afz{Wort hat die Form $w^n$} und Eigenschaft $B$ \afz{Wort hat die Länge $n \cdot |w|$}.
+            Wir fangen mit kleinem $n$ an, z.B. $n = 0$, und versuchen dann, von kleinem $n$ auf großes $n$ zu schließen.
+            Das nennt man eine Induktion über (nach) $n$.
+
+            \emptyline
+
+            Wir können das Induktionsprinzip wie folgt formulieren:
+
+            \begin{itemize}
+                \item Es sei für jedes $n \in \N_0$ eine Aussage $\mathcal{A}_n$ festgelegt.
+                \item Ziel ist es, zu beweisen, dass für jedes $n \in \N_0$ die Aussage $\mathcal{A}_n$ wahr ist.
+                \item Der Plan ist, für die Menge $M = \{n \in \N_0 \mid \mathcal{A}_n \text{ ist wahr}\} \subseteq \N_0$ zu zeigen, dass:
+                \begin{enumerate}[label=\arabic*)]
+                    \item $0 \in M$
+                    \item für jedes $n \in \N_+$ gilt: wenn $n - 1 \in M$, dann gilt $n \in M$.
+                \end{enumerate}
+                \item Also ist zu zeigen:
+                \begin{enumerate}[label=\arabic*)]
+                    \item $\mathcal{A}_0$ ist wahr
+                    \item für jedes $n \in \N_+$ gilt: wenn $\mathcal{A}_{n-1}$ wahr ist, dann ist $\mathcal{A}_n$ auch wahr.
+                \end{enumerate}
+            \end{itemize}
+
+        \subsection{Beweisstruktur}
+
+            Sei für jedes $n \in \N_0$ eine Aussage $\mathcal{A}_n$.
+
+            \emptyline
+
+            Dann müssen wir zeigen:
+
+            \begin{enumerate}
+                \item Induktionsanfang (IA): $\mathcal{A}_0$ ist wahr.
+                \item Induktionsschritt (IS): Für jedes beliebige $n \in \N_+$ gilt:
+                      Wenn $\mathcal{A}_{n-1}$ wahr ist, dann ist $\mathcal{A}_n$ auch wahr. \\
+                      $\mathcal{A}_{n-1}$ heißt Induktionsvoraussetzung (IV) und $\mathcal{A}_n$ heißt Induktionsbehauptung.
+            \end{enumerate}
+
+    \newpage
+
+    \section{Varianten von vollständigen Induktionen}
+
+        \subsection{Induktionsanfang an anderer Stelle}
+
+            Statt $n = 0$ fangen wir z.B. mit $n = 1$ an, das heißt:
+
+            \begin{itemize}
+                \item Induktionsanfang ($n = 1$): $\mathcal{A}_1$ ist wahr
+                \item Induktionsschritt ($n \geq 2$): $\mathcal{A}_n$ ist wahr, falls $\mathcal{A}_{n-1}$ wahr ist
+            \end{itemize}
+
+        \subsection{Benutzung aller \afz{früherer} Aussagen}
+
+            Im Induktionsschritt dürfen alle früheren Aussagen benutzt werden (starke Induktion).
+            Das heißt, wir zeigen für jedes $n \in \N_0$, dass $\mathcal{A}_n$ wahr ist, falls $\mathcal{A}_k$ für alle $k < n$ wahr ist
+            (wobei der Fall $n = 0$ den Induktionsanfang bildet).
+
+        \subsection{Mehrere Induktionsanfänge}
+
+            Zum Beispiel zeigen wir zunächst, dass die Aussagen $\mathcal{A}_0$, $\mathcal{A}_1$ und $\mathcal{A}_2$ alle wahr sind.
+            Im Induktionsschritt für $n \geq 3$ folgern wir dann $\mathcal{A}_n$ aus $\mathcal{A}_{n-3}$:
+            Somit folgt aus $\mathcal{A}_0$ schrittweise $\mathcal{A}_{3k}$, aus $\mathcal{A}_1$ folgt $\mathcal{A}_{3k+1}$ und aus $\mathcal{A}_2$ folgt $\mathcal{A}_{3k+2}$
+            für alle $k \in \N_0$.
+
+        \subsection{Geschachtelte Induktion}
+
+            Seien Aussagen $\mathcal{A}_{m,n}$ für $m, n \in \N_0$ gegeben.
+
+            \emptyline
+
+            Dann ist die äußere Induktion über $m$: $(\forall n \in \N_0: \mathcal{A}_{m,n})$ ist wahr, falls $(\forall n \in \N_0: \mathcal{A}_{k,n})$ für alle $k < m$ wahr ist.
+
+            \emptyline
+
+            Die innere Induktion über $n$ (bei festem $m$) zeigt: $\mathcal{A}_{m,n}$ ist wahr, falls $\mathcal{A}_{m,k}$ für alle $k < n$ (sowie die äußere Induktionsvoraussetzung) wahr ist.
+
+\end{document}
